@@ -28,7 +28,12 @@
   include_role:
     name: andrewrothstein.kubernetes_helm
   when: helm_binary_check is failed
+
+- name: check helm diff plugin installed
+  command: helm plugin list
+  changed_when: false
+  register: helm_plugin_list
+
 - name: install helm diff plugin
-  kubernetes.core.helm_plugin:
-    plugin_path: https://github.com/databus23/helm-diff
-    state: present
+  command: helm plugin install https://github.com/databus23/helm-diff --verify=false
+  when: "'diff' not in helm_plugin_list.stdout"
