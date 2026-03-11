@@ -1,3 +1,7 @@
+# Deployment-specific configuration files
+workflows/tokkio/5.0.0-ga/scripts/one-click/baremetal/my-config.yml
+workflows/tokkio/5.0.0-ga/scripts/one-click/baremetal/my-env-file.env
+
 **.terraform/
 **terraform.tfstate
 **terraform.tfstate.backup**
